@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://dbrm71s2voubn"]
+
+[ext_resource type="Script" uid="uid://c5otn7s4q00g7" path="res://scripts/heart.gd" id="1_ycbwg"]
+[ext_resource type="Texture2D" uid="uid://bo26qa30l331p" path="res://assets/sprites/Designer (1).png" id="2_ycbwg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n8pg8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krgnv"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(0, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txm48"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(128, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nnyc"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(256, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4mtg8"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(384, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u10h0"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(512, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oquu7"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(640, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0fb81"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(768, 256, 128, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uj202"]
+atlas = ExtResource("2_ycbwg")
+region = Rect2(896, 256, 128, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n8pg8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krgnv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txm48")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8nnyc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4mtg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u10h0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oquu7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0fb81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uj202")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="heart" type="Area2D" unique_id=1980780448]
+collision_mask = 2
+script = ExtResource("1_ycbwg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=102845938]
+shape = SubResource("CircleShape2D_n8pg8")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="CollisionShape2D" unique_id=1569790056]
+position = Vector2(-1.1920929e-07, -4)
+scale = Vector2(0.109375, 0.08203125)
+sprite_frames = SubResource("SpriteFrames_n8pg8")
+autoplay = "default"
+frame_progress = 0.5205826
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

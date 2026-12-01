@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cxldad1b4lr4s"]
+
+[ext_resource type="Script" uid="uid://cedy1fpucj36e" path="res://scripts/silver_sword.gd" id="1_b0d0g"]
+[ext_resource type="Texture2D" uid="uid://bokfy7flrhh5w" path="res://assets/Designer (4).png" id="2_b0d0g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n8pg8"]
+radius = 16.03122
+
+[node name="silver sword" type="Area2D" unique_id=1381350303]
+collision_mask = 2
+script = ExtResource("1_b0d0g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=973510895]
+position = Vector2(0.18288696, -4.1438026)
+scale = Vector2(0.03675217, 0.03934337)
+texture = ExtResource("2_b0d0g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=404093602]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_n8pg8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

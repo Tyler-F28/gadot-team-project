@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c0geymqrxqlh7"]
+
+[ext_resource type="AudioStream" uid="uid://triw3ikbcfhi" path="res://assets/music/n133.mp3" id="1_1udxr"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=589221019]
+stream = ExtResource("1_1udxr")
+volume_db = 24.0
+autoplay = true
+max_distance = 4096.0
+parameters/looping = true
